@@ -1,0 +1,16 @@
+node_modules/
+dist/
+reports/
+release/
+.vercel/
+.local/
+*.headers
+*.key
+unreal/**/Binaries/
+unreal/**/Intermediate/
+unreal/**/Saved/
+unreal/**/DerivedDataCache/
+unreal/**/.vs/
+unreal/**/Packages/
+unreal/**/Tools/__pycache__/
+__pycache__/

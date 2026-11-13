@@ -1,0 +1,74 @@
+{
+  "schema": "cutaway-puzzles-v1",
+  "world": {
+    "halfWidth": 4.35,
+    "halfLength": 7.35,
+    "gapHalfLength": 1.65,
+    "bridgeHalfWidth": 0.82,
+    "start": [0, 5.9],
+    "nearMark": [0, 5.35],
+    "farMark": [0, -5.15],
+    "markRadius": 3.65,
+    "exitZ": -6.25
+  },
+  "takes": [
+    {"id": "A", "name": "The workshop", "color": "#e3b56c"},
+    {"id": "B", "name": "The flood", "color": "#87c9cd"},
+    {"id": "C", "name": "After hours", "color": "#b7a1d3"}
+  ],
+  "objects": {
+    "bridge": {"name": "Bridge", "portable": false, "position": [0, 0], "reach": 4.6},
+    "lamp": {"name": "Lamp", "portable": true, "position": [-2.65, 4.25], "reach": 2.2},
+    "reel": {"name": "Film reel", "portable": true, "position": [2.6, 4.25], "reach": 2.2}
+  },
+  "scenes": [
+    {
+      "id": "the-crossing",
+      "name": "The missing bridge",
+      "subtitle": "The bridge is in Take A. The open exit is in Take B.",
+      "intro": "One object can survive a change of scene. Make it the bridge.",
+      "takeCount": 2,
+      "goalTake": 1,
+      "required": null,
+      "farEditingMark": false,
+      "native": {"bridge": [0]},
+      "hints": [
+        "Look at the bridge and keep it with E.",
+        "At the golden editing mark, cut to Take B with Space.",
+        "The bridge survived. Walk across it to the open exit."
+      ]
+    },
+    {
+      "id": "keep-the-light",
+      "name": "Keep the light",
+      "subtitle": "The exit opens after hours. Its sensor needs light.",
+      "intro": "A second editing mark waits across the gap. Decide what to bring.",
+      "takeCount": 3,
+      "goalTake": 2,
+      "required": "lamp",
+      "farEditingMark": true,
+      "native": {"bridge": [0], "lamp": [0]},
+      "hints": [
+        "The lamp will travel with you if you keep it.",
+        "Take A already has a bridge. Carry the lamp across it before changing takes.",
+        "At the far editing mark, choose Take C. Bring the lamp to the exit sensor."
+      ]
+    },
+    {
+      "id": "the-final-cut",
+      "name": "The final cut",
+      "subtitle": "Find the reel in the flood. Finish the film after hours.",
+      "intro": "Keep one thing at a time. Use each take for what it gives you.",
+      "takeCount": 3,
+      "goalTake": 2,
+      "required": "reel",
+      "farEditingMark": true,
+      "native": {"bridge": [0], "lamp": [0], "reel": [1]},
+      "hints": [
+        "The film reel is on this side of the gap in Take B.",
+        "Keep the reel, then return to Take A. Its bridge does not need your keep slot.",
+        "Carry the reel across the bridge. At the far mark, cut to Take C and reach the projector."
+      ]
+    }
+  ]
+}

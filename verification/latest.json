@@ -1,0 +1,166 @@
+{
+  "schema": "cutaway-public-verification-v1",
+  "preparedAt": "2026-11-13T18:54:28.979367+00:00",
+  "gameSha256": "bcc9bc9e9b528e23580770bb8885498d8f5393c2ccd04f25cc3d2f3cf5c02d39",
+  "puzzlesSha256": "0d4f772ab0f55e6abd240709af691bb485929f5e598c72747e6ac351a5e8f1e6",
+  "browser": {
+    "passed": true,
+    "scope": "Local automated keyboard playthrough and touch controls",
+    "verifiedAt": "2026-11-13T18:40:08.832Z",
+    "checks": [
+      {
+        "name": "desktop WebGL scene renders",
+        "passed": true,
+        "triangles": 4038,
+        "calls": 159
+      },
+      {
+        "name": "opening instructions and modal keyboard focus",
+        "passed": true
+      },
+      {
+        "name": "sound starts on play and mute toggles correctly",
+        "passed": true
+      },
+      {
+        "name": "first puzzle completed through real input after a blocked crossing",
+        "passed": true
+      },
+      {
+        "name": "completed-scene progress resumes after reload",
+        "passed": true
+      },
+      {
+        "name": "pause and resume preserve the scene",
+        "passed": true
+      },
+      {
+        "name": "second puzzle carries the lamp across before the far-side cut",
+        "passed": true
+      },
+      {
+        "name": "final puzzle and complete ending through real movement and keep controls",
+        "passed": true
+      },
+      {
+        "name": "finished progress survives reload",
+        "passed": true
+      },
+      {
+        "name": "replay starts a fresh scene",
+        "passed": true
+      },
+      {
+        "name": "scene restart returns to a playable start",
+        "passed": true
+      },
+      {
+        "name": "desktop playthrough has no broken assets or uncaught errors",
+        "passed": true
+      },
+      {
+        "name": "touch joystick drives movement",
+        "passed": true
+      },
+      {
+        "name": "touch keep, cut, and camera controls work",
+        "passed": true
+      },
+      {
+        "name": "mobile layout has no horizontal overflow or browser errors",
+        "passed": true
+      },
+      {
+        "name": "downloadable browser game renders and starts from a hosting subdirectory",
+        "passed": true
+      }
+    ]
+  },
+  "puzzleRules": {
+    "passed": true,
+    "tests": 10,
+    "verifiedAt": "2026-11-13T18:38:48.734Z"
+  },
+  "portableNativeRules": {
+    "passed": true,
+    "comparisons": 2112,
+    "verifiedAt": "2026-11-13T18:36:02.225Z",
+    "scope": "Standalone C++ puzzle rules matched to browser rules. This is not an Unreal Engine compilation."
+  },
+  "unreal": {
+    "sourceAvailable": true,
+    "editorCompiled": false,
+    "packagedGameVerified": false,
+    "qualifyingEntryReady": false,
+    "pending": "An accessible Unreal installation is needed to compile, package, and test Win64 gameplay, then record its gameplay video."
+  },
+  "liveBrowser": {
+    "passed": true,
+    "url": "https://cutaway-lab.vercel.app",
+    "verifiedAt": "2026-11-13T18:47:58.329Z",
+    "checks": [
+      {
+        "name": "desktop WebGL scene renders",
+        "passed": true,
+        "triangles": 4002,
+        "calls": 156
+      },
+      {
+        "name": "opening instructions and modal keyboard focus",
+        "passed": true
+      },
+      {
+        "name": "sound starts on play and mute toggles correctly",
+        "passed": true
+      },
+      {
+        "name": "first puzzle completed through real input after a blocked crossing",
+        "passed": true
+      },
+      {
+        "name": "completed-scene progress resumes after reload",
+        "passed": true
+      },
+      {
+        "name": "pause and resume preserve the scene",
+        "passed": true
+      },
+      {
+        "name": "second puzzle carries the lamp across before the far-side cut",
+        "passed": true
+      },
+      {
+        "name": "final puzzle and complete ending through real movement and keep controls",
+        "passed": true
+      },
+      {
+        "name": "finished progress survives reload",
+        "passed": true
+      },
+      {
+        "name": "replay starts a fresh scene",
+        "passed": true
+      },
+      {
+        "name": "scene restart returns to a playable start",
+        "passed": true
+      },
+      {
+        "name": "desktop playthrough has no broken assets or uncaught errors",
+        "passed": true
+      },
+      {
+        "name": "touch joystick drives movement",
+        "passed": true
+      },
+      {
+        "name": "touch keep, cut, and camera controls work",
+        "passed": true
+      },
+      {
+        "name": "mobile layout has no horizontal overflow or browser errors",
+        "passed": true
+      }
+    ]
+  }
+}

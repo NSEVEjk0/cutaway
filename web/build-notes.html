@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cutaway — project and build notes</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#182125;color:#e9e2d4;font-family:Arial,Helvetica,sans-serif;line-height:1.8}main{max-width:760px;margin:0 auto;padding:65px 28px}a{color:#e8c18b}h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.2}h1{font-size:58px;letter-spacing:-2px;margin:40px 0 24px}h2{font-size:27px;margin:35px 0 15px}p,li{font-size:14px;color:#c1c9bf}nav{display:flex;justify-content:space-between;border-bottom:1px solid #59645b55;padding-bottom:22px;font-size:12px}strong{color:#eee6d5}.note{border-left:2px solid #e8c18b;padding:16px 22px;background:#293235}code{font-family:monospace;font-size:12px;color:#dfd0b8}ul{padding-left:22px}.download{display:inline-block;background:#e8c18b;padding:12px 18px;text-decoration:none;color:#222d29;font-size:13px;font-weight:bold}footer{border-top:1px solid #59645b55;margin-top:45px;padding-top:20px;font-size:11px;color:#88998c}
+  </style>
+  <style>video{display:block;width:100%;margin:20px 0;border:1px solid #59645b55;background:#10191d;border-radius:3px}</style>
+</head>
+<body><main>
+  <nav><a href="./">← Play Cutaway</a><span>DIRECTOR’S CUT / PROJECT NOTES</span></nav>
+  <h1>An escape room<br>between takes.</h1>
+  <p>Cutaway is a short puzzle game. Keep one prop, change the version of the room at a golden editing mark, and find the exit. Three scenes teach a bridge transfer, a carried lamp, and a film reel that survives several cuts.</p>
+  <div class="note"><strong>This site is the browser prototype.</strong><p>The Epic AI MegaJam requires a game built and packaged in Unreal Engine, or a UEFN private version code. The Unreal C++ project is included below. It has not yet been compiled or packaged in Unreal and is not a completed qualifying entry.</p></div>
+  <h2>Unreal project</h2>
+  <p>The project builds the rooms and props procedurally, uses the same puzzle manifest, and includes scripts for preparing assets and making a package on an engine-enabled machine. Read its README before running a build. <a href="https://github.com/NSEVEjk0/cutaway">View the complete source on GitHub</a>.</p>
+  <a class="download" href="./downloads/cutaway-unreal-project.zip">Download the Unreal project</a>
+  <h2>Share the prototype</h2>
+  <p>The browser game can also be hosted from its ZIP in a subdirectory or an HTML game iframe. It needs a web server; opening its HTML directly from disk is unsupported. This download is a browser prototype.</p>
+  <a class="download" href="./downloads/cutaway-browser-prototype.zip">Download the browser prototype</a>
+  <h2>A look at the game</h2>
+  <p>This 45-second teaser shows actual browser gameplay at 1920×1080. The hackathon needs a separate recording of the packaged Unreal game.</p>
+  <video controls preload="metadata" playsinline poster="./assets/social.jpg" src="./downloads/cutaway-browser-teaser.mp4" aria-label="Cutaway browser prototype gameplay teaser"></video>
+  <p><a href="./downloads/cutaway-browser-teaser.mp4" download>Download the browser teaser</a></p>
+  <h2>Play and controls</h2>
+  <ul><li><strong>Desktop:</strong> WASD to move, mouse or arrow keys to look, E to keep a nearby prop, Space to change takes at a golden floor mark.</li><li><strong>Touch:</strong> the movement joystick, drag the room to look, and tap the keep and take buttons.</li><li><strong>Hints:</strong> “A little hint” gives the next useful step. Escape pauses. You can restart a scene from the pause screen.</li></ul>
+  <h2>Build evidence</h2>
+  <p><a href="./build.json">Browser build and puzzle fingerprints</a> · <a href="./verification.json">Verification report</a></p>
+  <p>The game records no personal data, makes no AI requests, and needs no accounts or API keys. Progress and sound preferences stay in your browser.</p>
+  <h2>Assets and audio</h2>
+  <p>Geometry, canvas textures, interface graphics, ambient music, and sound effects are authored procedurally in the project. Three.js is used under its MIT license. No paid asset packs or downloaded game templates are included.</p>
+  <p><a href="./NOTICE.md">Asset and AI provenance</a> · <a href="./licenses/THREE-LICENSE.txt">Three.js license</a></p>
+  <footer><a href="https://itch.io/jam/2026-epic-ai-megajam">Official Epic AI MegaJam page</a> · The game and engine package must be reviewed before a human submits the entry.</footer>
+</main></body></html>

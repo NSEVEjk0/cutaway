@@ -1,134 +1,50 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#171a1c">
-  <meta name="description" content="An escape-room puzzle between movie takes. Keep one object, change the room, and find your way out. Play Cutaway in your browser.">
-  <meta property="og:title" content="Cutaway — an escape room between takes">
-  <meta property="og:description" content="The bridge is in one room. The open exit is in another. Choose what survives the cut.">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="https://cutaway-lab.vercel.app/assets/social.jpg">
-  <title>Cutaway — an escape room between takes</title>
-  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
-  <link rel="stylesheet" href="./style.css">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111615">
+  <meta name="description" content="Escape three haunted filming locations. Solve their puzzles, change reality, and stay ahead of the Cutter. A first-person puzzle-horror game for desktop, phones and tablets.">
+  <meta property="og:title" content="Cutaway: The Last Take"><meta property="og:description" content="Three haunted places. One thing survives every cut. Finish the film before it finds you."><meta property="og:type" content="website"><meta property="og:image" content="https://cutaway-lab.vercel.app/assets/social.jpg">
+  <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Cutaway: The Last Take — a puzzle-horror game</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./assets/icon-192.png"><link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./style.css">
 </head>
 <body data-mode="menu" data-take="0">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="i-cut" viewBox="0 0 24 24"><path d="m8 8 13 13M8 16 21 3M14 14l7-7"/><circle cx="5" cy="5" r="3"/><circle cx="5" cy="19" r="3"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
     <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5zm4 3a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
     <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5zm5 5 5 5m0-5-5 5"/></symbol>
-    <symbol id="i-bridge" viewBox="0 0 24 24"><path d="M2 18h20M3 18V7m18 11V7M3 10c5 6 13 6 18 0M7 18v-5m5 5v-3m5 3v-5"/></symbol>
-    <symbol id="i-lamp" viewBox="0 0 24 24"><path d="m8 4-3 10h14L16 4H8zm4 10v6m-5 1h10M4 4 2 2m18 2 2-2M3 9H1m22 0h-2"/></symbol>
-    <symbol id="i-reel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="6" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="12" cy="18" r="2"/></symbol>
     <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
     <symbol id="i-full" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+    <symbol id="i-cut" viewBox="0 0 24 24"><path d="m8 8 13 13M8 16 21 3M14 14l7-7"/><circle cx="5" cy="5" r="3"/><circle cx="5" cy="19" r="3"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3-2-7-2-10-1v15c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1zm0 0v15M5 9h4m-4 4h4m6-4h4m-4 4h4"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-light" viewBox="0 0 24 24"><path d="m6 5 3 6v10h6V11l3-6H6zm3 7h6M4 2 2 1m18 1 2-1M12 2V0"/></symbol>
+    <symbol id="i-jump" viewBox="0 0 24 24"><circle cx="13" cy="3" r="2"/><path d="m8 10 4-4 5 3 4-4M12 6l-1 8-5 3m5-3 6 3v5M2 21h6"/></symbol>
+    <symbol id="i-crouch" viewBox="0 0 24 24"><circle cx="15" cy="5" r="2"/><path d="m13 9-4 4 6 3-2 5m-4-8 5-3 6 3M3 21h10"/></symbol>
+    <symbol id="i-run" viewBox="0 0 24 24"><circle cx="16" cy="3" r="2"/><path d="m5 9 7-3 5 5 5-1M12 6l-3 8 6 3-1 5m-5-8-5 6M2 5h5M1 10h4"/></symbol>
+    <symbol id="i-bridge" viewBox="0 0 24 24"><path d="M2 18h20M3 18V7m18 11V7M3 10c5 6 13 6 18 0M7 18v-5m5 5v-3m5 3v-5"/></symbol>
+    <symbol id="i-lamp" viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="14" rx="2"/><path d="M8 7V3h8v4M5 11h14M5 17h14M9 11v6m6-6v6"/></symbol><symbol id="i-mara" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><path d="M6 21v-7a6 6 0 0 1 12 0v7M4 15h4m8 0h4"/></symbol>
+    <symbol id="i-reel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="6" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="12" cy="18" r="2"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12V5a2 2 0 0 1 4 0v6-7a2 2 0 0 1 4 0v8-5a2 2 0 0 1 4 0v9c0 4-3 6-7 6-3 0-5-2-7-4l-4-5a2 2 0 0 1 3-3l3 2z"/></symbol>
     <symbol id="i-hint" viewBox="0 0 24 24"><path d="M9 20h6M9 17h6c0-4 4-4 4-9A7 7 0 0 0 5 8c0 5 4 5 4 9zm3-12v6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
   </svg>
-
   <main id="game-shell">
-    <div id="viewport"><canvas id="world" aria-label="Cutaway game view"></canvas></div>
-    <div class="vignette" aria-hidden="true"></div>
-    <div class="grain" aria-hidden="true"></div>
-    <div id="cut-flash" aria-hidden="true"><span id="flash-label">TAKE B</span><i></i></div>
-
-    <header class="masthead">
-      <a class="wordmark" href="./" aria-label="Cutaway home">cutaway<span class="brand-square"></span></a>
-      <div class="masthead-center"><span class="tiny-dot"></span> DIRECTOR’S CUT <span class="separator">/</span> <span id="top-label">A PLAYABLE SHORT</span></div>
-      <div class="tools">
-        <button id="sound-button" class="icon-button" aria-label="Mute sound" aria-pressed="false"><svg><use href="#i-sound"></use></svg></button>
-        <button id="fullscreen-button" class="icon-button" aria-label="Enter fullscreen"><svg><use href="#i-full"></use></svg></button>
-        <button id="pause-button" class="icon-button play-only" aria-label="Pause game"><svg><use href="#i-pause"></use></svg></button>
-      </div>
-    </header>
-
-    <section id="menu" class="menu-panel" aria-labelledby="game-title">
-      <div class="eyebrow"><span>01 — 03</span><i></i><span>AN ESCAPE-ROOM PUZZLE</span></div>
-      <h1 id="game-title">One room.<br>Another <em>take.</em></h1>
-      <p class="menu-copy">The bridge is in one room.<br>The open exit is in another.<br><strong>You decide what survives the cut.</strong></p>
-      <div class="menu-actions">
-        <button id="play-button" class="primary-button" disabled><span id="play-label">Setting the scene…</span><svg><use href="#i-arrow"></use></svg></button>
-        <button id="how-button" class="text-button">How to play <span>↗</span></button>
-      </div>
-      <div class="menu-details"><span>THREE SHORT PUZZLES</span><b>·</b><span>NO DOWNLOAD NEEDED</span></div>
-      <button id="new-game-button" class="text-button hidden">Start a new game</button>
-      <p id="load-error" class="load-error hidden" role="alert"></p>
-    </section>
-
-    <aside class="menu-stamp menu-only" aria-hidden="true">
-      <div class="stamp-ring">A <span>↔</span> B</div>
-      <p>KEEP ONE THING.<br>CHANGE EVERYTHING ELSE.</p>
-    </aside>
-
-    <footer class="menu-footer menu-only">
-      <span><i class="live-light"></i> BROWSER PROTOTYPE</span>
-      <a href="./build-notes.html">Unreal project &amp; build notes <span>↗</span></a>
-    </footer>
-
-    <section id="hud" class="hud play-only" aria-label="Game status">
-      <div class="scene-card">
-        <div class="eyebrow"><span id="scene-count">SCENE 01 / 03</span><i></i><span id="take-name">TAKE A</span></div>
-        <h2 id="scene-name">The missing bridge</h2>
-        <p id="objective">The bridge is in Take A. The open exit is in Take B.</p>
-      </div>
-      <div class="scene-progress" aria-hidden="true"><i class="active"></i><i></i><i></i></div>
-    </section>
-
-    <div id="crosshair" class="crosshair play-only" aria-hidden="true"><i></i><b></b></div>
-
-    <div id="prop-prompt" class="prop-prompt play-only hidden">
-      <span class="prompt-line"></span>
-      <button id="keep-button" class="prop-button"><kbd>E</kbd><span id="keep-label">Keep bridge</span><svg><use href="#i-bridge"></use></svg></button>
-      <p id="prop-note">This prop will survive your next cut.</p>
-    </div>
-
-    <div id="message" class="message hidden" role="status" aria-live="polite"></div>
-
-    <section class="bottom-hud play-only" aria-label="Game controls">
-      <div class="keep-card">
-        <span class="micro">SURVIVES THE CUT</span>
-        <div class="keep-card-content"><svg id="held-icon"><use href="#i-cut"></use></svg><span id="held-name">Nothing yet</span><button id="drop-button" class="hidden" aria-label="Let go of kept object">×</button></div>
-        <span id="held-description">You can keep one prop at a time.</span>
-      </div>
-      <div class="cut-card">
-        <div class="mark-status"><i id="mark-dot"></i><span id="mark-label">At an editing mark</span></div>
-        <div class="take-controls" role="group" aria-label="Choose a take">
-          <button class="take-button active" data-target="0" aria-label="Cut to Take A"><span>A</span><small>WORKSHOP</small></button>
-          <button class="take-button" data-target="1" aria-label="Cut to Take B"><span>B</span><small>FLOOD</small></button>
-          <button class="take-button hidden" data-target="2" aria-label="Cut to Take C"><span>C</span><small>AFTER HOURS</small></button>
-          <button id="cut-button" class="cut-button" aria-label="Cut to the next take"><svg><use href="#i-cut"></use></svg><span>CUT</span><kbd>SPACE</kbd></button>
-        </div>
-      </div>
-      <button id="hint-button" class="hint-button"><svg><use href="#i-hint"></use></svg><span>A little hint</span></button>
-    </section>
-
-    <div id="desktop-controls" class="desktop-controls play-only"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> MOVE</span><span>MOUSE / DRAG TO LOOK</span><span><kbd>E</kbd> KEEP</span><span><kbd>ESC</kbd> PAUSE</span></div>
-
-    <div id="touch-controls" class="touch-controls play-only" aria-label="Touch controls">
-      <div id="joystick" class="joystick" role="group" aria-label="Movement joystick"><div id="joystick-knob"></div><span>MOVE</span></div>
-      <div class="touch-look-label">DRAG TO LOOK</div>
-    </div>
-
-    <section id="dialog" class="dialog hidden" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
-      <div class="dialog-card">
-        <div class="eyebrow"><span id="dialog-kicker">ON THE CALL SHEET</span><i></i><span>CUTAWAY</span></div>
-        <h2 id="dialog-title">How to play</h2>
-        <div id="dialog-content"></div>
-        <button id="dialog-primary" class="primary-button"><span>Got it</span><svg><use href="#i-arrow"></use></svg></button>
-        <button id="dialog-secondary" class="text-button hidden">Restart this scene</button>
-      </div>
-    </section>
-
-    <section id="ending" class="ending hidden" aria-labelledby="ending-title">
-      <span class="eyebrow">THREE SCENES. ONE FINAL CUT.</span>
-      <h2 id="ending-title">That’s<br><em>a wrap.</em></h2>
-      <p>You found what mattered.<br>And left the rest on the cutting-room floor.</p>
-      <div id="ending-stats" class="ending-stats"></div>
-      <button id="replay-button" class="primary-button"><span>One more take</span><svg><use href="#i-arrow"></use></svg></button>
-      <span class="ending-credit">THANK YOU FOR PLAYING CUTAWAY</span>
-    </section>
-  </main>
-  <script type="module" src="./src/game.mjs"></script>
-</body>
-</html>
+    <div id="viewport"><canvas id="world" aria-label="Cutaway first-person game view"></canvas></div><div class="vignette" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div><div id="danger-vignette" aria-hidden="true"></div><div id="cut-flash" aria-hidden="true"><span id="flash-label">TAKE B</span><i></i></div>
+    <header class="masthead"><a class="wordmark" id="home-link" href="./">cutaway<span>.</span><small>THE LAST TAKE</small></a><div class="masthead-center"><i></i> DIRECTOR’S CUT <span>/</span> <b id="top-label">THE PROJECTION HOUSE</b></div><div class="tools"><button id="sound-button" class="icon-button" aria-label="Mute sound" aria-pressed="false"><svg><use href="#i-sound"></use></svg></button><button id="journal-button" class="icon-button play-only" aria-label="Open journal"><svg><use href="#i-book"></use></svg></button><button id="fullscreen-button" class="icon-button" aria-label="Enter fullscreen"><svg><use href="#i-full"></use></svg></button><button id="pause-button" class="icon-button play-only" aria-label="Pause game"><svg><use href="#i-pause"></use></svg></button></div></header>
+    <section id="menu" class="menu-panel" aria-labelledby="game-title"><div class="eyebrow"><span>THREE PLACES. ONE LAST TAKE.</span><i></i></div><h1 id="game-title">Finish the film.<br><em>Before it<br>finds you.</em></h1><p class="menu-copy">Your sister Mara is trapped in a film without its ending.<br>Follow her clues. Restore the missing escape.<br><strong>Keep one thing through each cut. Bring her home.</strong></p><div class="difficulty-choice" role="group" aria-label="Choose difficulty"><button data-difficulty="standard" aria-pressed="true"><span>SURVIVAL</span><small>Solve puzzles under pursuit.</small></button><button data-difficulty="story" aria-pressed="false"><span>STORY</span><small>More time to think and explore.</small></button></div><div class="menu-actions"><button id="play-button" class="primary-button" disabled><span id="play-label">Preparing the cinema…</span><svg><use href="#i-arrow"></use></svg></button><button id="how-button" class="text-button">How to survive <span>↗</span></button></div><div class="menu-details"><span>EXPLORE</span><b>·</b><span>SOLVE</span><b>·</b><span>HIDE</span><b>·</b><span>ESCAPE</span></div><button id="new-game-button" class="text-button hidden">Start a new game</button><button id="install-button" class="text-button hidden"><svg><use href="#i-download"></use></svg>Install Cutaway</button></section>
+    <aside class="call-sheet menu-only" aria-label="The three locations"><span class="micro">THE LOST FOOTAGE</span><div><b>01</b><span>The Projection House<small>AN ABANDONED CINEMA</small></span></div><div><b>02</b><span>The Sunken Ward<small>A FLOODED HOSPITAL</small></span></div><div><b>03</b><span>Dead Air<small>THE BROADCAST TOWER</small></span></div><p>One prop survives every cut.<br>Everything else can change.</p></aside>
+    <footer class="menu-footer menu-only"><span><i></i>BROWSER GAME · DESKTOP / PHONE / TABLET</span><a href="./build-notes.html">Unreal source &amp; build status <span>↗</span></a></footer>
+    <section id="hud" class="hud play-only" aria-label="Current objective"><div class="scene-card"><div class="eyebrow"><span id="scene-count">ACT 01 / 03</span><i></i><span id="take-name">TAKE A</span></div><h2 id="scene-name">The Projection House</h2><p id="objective">Restore power to the cinema exit.</p><div id="waypoint" class="waypoint"><span id="waypoint-arrow" aria-hidden="true">↑</span><span id="waypoint-label">Wiring diagram</span></div></div><div class="scene-progress" aria-label="Level progress"><i class="active"></i><i></i><i></i></div></section>
+    <aside class="awareness play-only" aria-label="Survival status"><div id="threat-status" class="threat-status"><svg><use href="#i-eye"></use></svg><span id="threat-label">You are not alone</span></div><div class="meters"><label>STAMINA <span id="stance-label">WALKING</span><i><b id="stamina-fill"></b></i></label><label>NOISE <span id="noise-label">QUIET</span><i><b id="noise-fill"></b></i></label></div></aside>
+    <div id="crosshair" class="crosshair play-only" aria-hidden="true"><i></i><b></b></div><div id="prop-prompt" class="prop-prompt play-only hidden"><button id="interact-button" class="prop-button"><kbd>E</kbd><span id="interact-label">Read the poster</span><svg><use href="#i-hand"></use></svg></button><p id="prop-note">Look closely. Nothing here is accidental.</p></div><div id="message" class="message hidden" role="status" aria-live="polite"></div>
+    <section class="bottom-hud play-only" aria-label="Reality editing controls"><div class="keep-card"><span class="micro">KEPT · STAYS WHEN ROOM CHANGES</span><div><svg id="held-icon"><use href="#i-cut"></use></svg><span id="held-name">Nothing yet</span><button id="drop-button" class="hidden" aria-label="Release anchored prop">×</button></div></div><div class="cut-card"><div class="mark-status"><i id="mark-dot"></i><span id="mark-label">Find a gold editing mark</span></div><div class="take-controls" role="group" aria-label="Choose a take"><button class="take-button active" data-target="0" aria-label="Cut to Take A"><span>A</span><small>OPENING</small></button><button class="take-button" data-target="1" aria-label="Cut to Take B"><span>B</span><small>BLACKOUT</small></button><button class="take-button" data-target="2" aria-label="Cut to Take C"><span>C</span><small>AFTER HOURS</small></button><button id="cut-button" class="cut-button" aria-label="Cut to the next take"><svg><use href="#i-cut"></use></svg><span>CUT</span><kbd>Q</kbd></button></div></div><button id="hint-button" class="hint-button"><svg><use href="#i-hint"></use></svg><span>A little hint</span></button></section>
+    <div id="desktop-controls" class="desktop-controls play-only"><span>WASD MOVE</span><span>SPACE JUMP</span><span>C CROUCH</span><span>SHIFT RUN</span><span>E INTERACT</span><span>Q CUT</span><span>F LIGHT</span><span>J JOURNAL</span><span>X RELEASE</span></div>
+    <div id="touch-controls" class="touch-controls play-only" aria-label="Touch controls"><div id="joystick" class="joystick" role="group" aria-label="Movement joystick"><div id="joystick-knob"></div><span>MOVE</span></div><div class="touch-actions"><button id="crouch-button" aria-label="Crouch" aria-pressed="false"><svg><use href="#i-crouch"></use></svg><span>CROUCH</span></button><button id="jump-button" aria-label="Jump"><svg><use href="#i-jump"></use></svg><span>JUMP</span></button><button id="flashlight-button" aria-label="Toggle flashlight" aria-pressed="true"><svg><use href="#i-light"></use></svg><span>LIGHT</span></button><button id="sprint-button" aria-label="Sprint" title="Tap to toggle running while moving the joystick" aria-pressed="false"><svg><use href="#i-run"></use></svg><span>RUN</span></button></div><span class="touch-look-label">DRAG THE ROOM TO LOOK</span></div>
+    <section id="dialog" class="dialog hidden" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><div class="dialog-card"><div class="eyebrow"><span id="dialog-kicker">ON THE CALL SHEET</span><i></i><span>CUTAWAY</span></div><h2 id="dialog-title">How to survive</h2><div id="dialog-content"></div><button id="dialog-primary" class="primary-button"><span>Back to the set</span><svg><use href="#i-arrow"></use></svg></button><button id="dialog-secondary" class="text-button hidden">Restart this level</button></div></section>
+    <section id="ending" class="ending hidden" aria-labelledby="ending-title"><span class="eyebrow">MARA MADE IT THROUGH.</span><h2 id="ending-title">The last take<br><em>is yours.</em></h2><p>The reel kept the missing seconds. You kept Mara.<br>Two people step outside. “Don’t cut yet.”</p><div id="ending-stats" class="ending-stats"></div><button id="replay-button" class="primary-button"><span>Another last take</span><svg><use href="#i-arrow"></use></svg></button><span class="ending-credit">THE FILM ENDS. YOUR SISTER DOESN’T.</span></section>
+    <section id="load-error" class="load-error hidden" role="dialog" aria-modal="true" aria-labelledby="startup-title"><div class="load-error-card"><span class="eyebrow">CUTAWAY · THE LAST TAKE</span><h2 id="startup-title">The cinema could not open.</h2><p id="load-error-message" role="alert"></p><p>Retrying keeps your saved progress. If you opened this inside a chat app, use its menu to open the link in Chrome or Safari.</p><div class="recovery-actions"><button id="retry-loading" class="primary-button">Retry loading</button><button id="reduced-graphics" class="text-button hidden">Try reduced graphics</button><button id="keep-waiting" class="text-button hidden">Keep waiting</button></div><a href="https://cutaway-lab.vercel.app/" target="_blank" rel="noopener" class="text-button">Open Cutaway in a new tab <span>↗</span></a></div></section>
+    <noscript><section class="no-script-error" role="alert"><h2>JavaScript is needed to play Cutaway.</h2><p>Enable JavaScript or open this link in Chrome, Edge, Safari or Firefox.</p></section></noscript>
+  </main><script src="./src/startup.js"></script><script id="game-module" type="module" src="./src/game.mjs"></script>
+</body></html>

@@ -10,19 +10,25 @@ root = Path(__file__).resolve().parent.parent
 reports = root / "reports"
 release = root / "release"
 release.mkdir(exist_ok=True)
-data = json.loads((reports / "video-timeline.json").read_text())
-assert data["engine"] == "browser prototype"
-marks = {item["id"]: item["seconds"] for item in data["timeline"]}
+build = json.loads((root / "dist/build.json").read_text())
+phase_data = {phase: json.loads((reports / ("video-timeline-" + phase + ".json")).read_text()) for phase in ("cinema", "ward", "tower", "recovery")}
+marks = {}
+for phase, data in phase_data.items():
+    assert data["engine"] == "browser prototype"
+    assert data["gameSha256"] == build["game"]["sha256"], "Record this browser build before making its teaser"
+    marks[phase] = {item["id"]: item["seconds"] for item in data["timeline"]}
 clips = [
-    (max(0, marks["play-start"] - 9), 2.5, "An escape room between takes"),
-    (marks["bridge-kept"] - 1, 10, "Keep the bridge. Cut to the flood."),
-    (marks["lamp-kept"] - 1, 5, "One prop survives every cut."),
-    (marks["lamp-night-take"] - .5, 6, "Carry light into the night take."),
-    (marks["reel-kept"] - 1, 7, "Keep the final reel."),
-    (marks["reel-night-take"] - .5, 10, "Bring it through another cut."),
-    (marks["ending"] - .5, 4.5, "Three scenes. One final cut."),
+    ("cinema", max(0, marks["cinema"]["play-start"] - .3), 4, "Find the clues. Finish the film."),
+    ("cinema", max(0, marks["cinema"]["bridge-kept"] - .3), 7, "One prop survives every cut."),
+    ("ward", max(0, marks["ward"]["ward-start"] + .3), 5, "The Sunken Ward: stay low. Listen."),
+    ("ward", max(0, marks["ward"]["lamp-kept"] - .3), 6, "Carry the light into another take."),
+    ("tower", max(0, marks["tower"]["carrier-platform"] - .3), 5, "Dead Air: collect the lost signals."),
+    ("tower", max(0, marks["tower"]["reel-kept"] - .3), 6, "Keep the final reel through the cuts."),
+    ("recovery", max(0, marks["recovery"]["caught"] - 4), 4, "The Cutter is listening."),
+    ("tower", max(0, marks["tower"]["transmitter"] - .3), 4, "Restore the final transmission."),
+    ("tower", max(0, marks["tower"]["ending"] - .3), 4, "Three haunted places. One last take."),
 ]
-assert sum(length for _, length, _ in clips) == 45
+assert sum(length for _, _, length, _ in clips) == 45
 
 # An original, low-volume procedural score; no downloaded soundtrack.
 sample_rate = 44100
@@ -47,27 +53,36 @@ with wave.open(str(score), "wb") as output:
     output.writeframes(samples.tobytes())
 
 font = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
-filters = []
-for index, (start, length, caption) in enumerate(clips):
-    filters.append(
-        f"[0:v]trim=start={start:.3f}:duration={length},setpts=PTS-STARTPTS,"
-        f"drawbox=x=0:y=1000:w=iw:h=80:color=0x122024@0.95:t=fill,"
-        f"drawtext=fontfile={font}:text='{caption}':x=72:y=1021:fontsize=30:fontcolor=0xefe9da[v{index}]"
+segments = []
+for index, (phase, start, length, caption) in enumerate(clips):
+    caption_file = reports / ("teaser-caption-" + str(index) + ".txt")
+    caption_file.write_text(caption)
+    segment = reports / ("teaser-segment-" + str(index) + ".mp4")
+    # Encode short clips separately so late timestamps in multiple long source
+    # recordings cannot make the filter graph buffer entire recordings.
+    filters = (
+        "scale=1920:1080,setsar=1,"
+        "drawbox=x=0:y=1000:w=iw:h=80:color=0x122024@0.95:t=fill,"
+        f"drawtext=fontfile={font}:textfile={caption_file}:x=72:y=1021:fontsize=30:fontcolor=0xefe9da,"
+        "drawbox=x=1452:y=34:w=410:h=57:color=0x122024@0.94:t=fill,"
+        f"drawtext=fontfile={font}:text='BROWSER PROTOTYPE':x=1476:y=52:fontsize=24:fontcolor=0xe7b66d"
     )
-filters.append("".join(f"[v{i}]" for i in range(len(clips))) + f"concat=n={len(clips)}:v=1:a=0[joined]")
-filters.append(
-    f"[joined]drawbox=x=1452:y=34:w=410:h=57:color=0x122024@0.94:t=fill,"
-    f"drawtext=fontfile={font}:text='BROWSER PROTOTYPE':x=1476:y=52:fontsize=24:fontcolor=0xe7b66d[video]"
-)
+    subprocess.run([
+        "ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-threads", "2",
+        "-ss", f"{start:.3f}", "-i", str(reports / phase_data[phase]["source"]),
+        "-t", str(length), "-vf", filters, "-an", "-r", "25", "-c:v", "libx264",
+        "-preset", "veryfast", "-crf", "23", "-threads", "2", "-filter_threads", "2",
+        "-pix_fmt", "yuv420p", str(segment)
+    ], check=True)
+    segments.append(segment)
+    print("Rendered teaser clip", index + 1, "of", len(clips), flush=True)
+concat_file = reports / "teaser-concat.txt"
+concat_file.write_text("".join("file '" + str(segment) + "'\n" for segment in segments))
 output_path = release / "cutaway-browser-teaser.mp4"
-command = [
-    "ffmpeg", "-hide_banner", "-loglevel", "warning", "-y",
-    "-i", str(reports / data["source"]), "-i", str(score),
-    "-filter_complex", ";".join(filters), "-map", "[video]", "-map", "1:a:0",
-    "-t", "45", "-r", "25", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
-    "-threads", "2", "-filter_complex_threads", "2", "-pix_fmt", "yuv420p",
-    "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(output_path),
-]
-subprocess.run(command, check=True)
+subprocess.run([
+    "ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0",
+    "-i", str(concat_file), "-i", str(score), "-map", "0:v:0", "-map", "1:a:0", "-t", "45",
+    "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(output_path)
+], check=True)
 print("Created a 45-second 1920×1080 browser-prototype teaser:", output_path.name)
 print("This is a browser recording, not a qualifying Unreal gameplay video.")

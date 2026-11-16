@@ -1,36 +1,48 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Cutaway — project and build notes</title>
-  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-  <style>
-    *{box-sizing:border-box}body{margin:0;background:#182125;color:#e9e2d4;font-family:Arial,Helvetica,sans-serif;line-height:1.8}main{max-width:760px;margin:0 auto;padding:65px 28px}a{color:#e8c18b}h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.2}h1{font-size:58px;letter-spacing:-2px;margin:40px 0 24px}h2{font-size:27px;margin:35px 0 15px}p,li{font-size:14px;color:#c1c9bf}nav{display:flex;justify-content:space-between;border-bottom:1px solid #59645b55;padding-bottom:22px;font-size:12px}strong{color:#eee6d5}.note{border-left:2px solid #e8c18b;padding:16px 22px;background:#293235}code{font-family:monospace;font-size:12px;color:#dfd0b8}ul{padding-left:22px}.download{display:inline-block;background:#e8c18b;padding:12px 18px;text-decoration:none;color:#222d29;font-size:13px;font-weight:bold}footer{border-top:1px solid #59645b55;margin-top:45px;padding-top:20px;font-size:11px;color:#88998c}
-  </style>
-  <style>video{display:block;width:100%;margin:20px 0;border:1px solid #59645b55;background:#10191d;border-radius:3px}</style>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#112521"><title>Cutaway: Ward 13 — play, gameplay and credits</title>
+ <meta name="description" content="gamebuddies' solo Epic AI MegaJam entry. Rescue Mara, restore the missing minute and escape together. Play the Unreal game, watch recorded gameplay and read the development log.">
+ <meta property="og:title" content="Cutaway: Ward 13 — gamebuddies">
+ <meta property="og:description" content="Rescue Mara, restore the missing minute and escape together. An original solo Unreal Engine game for DIRECTOR'S CUT.">
+ <meta property="og:image" content="https://cutaway-lab.vercel.app/assets/unreal-gameplay-preview.jpg">
+ <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+ <style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#112521;color:#e7e8d5;font:16px/1.75 Arial,Helvetica,sans-serif}main{max-width:880px;margin:auto;padding:36px 25px 50px}nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 20px;border-bottom:1px solid #a4b8a844;padding-bottom:20px;font-size:12px}a{color:#dbbd83;text-underline-offset:4px}a:focus-visible,summary:focus-visible{outline:3px solid #e7e8d5;outline-offset:5px}h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.15}h1{font-size:clamp(42px,9vw,68px);margin:18px 0 24px}h2{font-size:28px;margin:38px 0 15px}p,li{color:#b9c9bd}strong{color:#e7e8d5}.eyebrow{font-size:12px;letter-spacing:2px;color:#dbbd83;margin-top:36px}.lead{font-size:19px;max-width:720px}.note{border-left:2px solid #dbbd83;background:#18332b;padding:15px 22px}.note p:last-child{margin-bottom:0}.download{display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:#dbbd83;color:#112521;padding:12px 18px;text-decoration:none;font-size:14px;font-weight:bold;margin:5px 8px 5px 0}.download:hover{background:#e7cf9f}.quicklinks{display:flex;flex-wrap:wrap;gap:10px 24px;font-size:14px;margin:16px 0 28px}video{display:block;width:100%;aspect-ratio:16/9;margin:20px 0;background:#071b16;border:1px solid #a4b8a844}.facts{display:flex;flex-wrap:wrap;gap:12px 28px;border-block:1px solid #a4b8a844;padding:14px 0;margin:28px 0;font-size:13px}.facts span{color:#b9c9bd}.theme{font-family:Georgia,serif;font-size:22px;color:#e7e8d5;border-left:2px solid #dbbd83;padding-left:20px;margin:30px 0}.instructions{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.instructions p{font-size:14px;margin-top:6px}.instructions strong{display:block}.instructions span{font-size:12px;color:#dbbd83;letter-spacing:1px}details{border:1px solid #a4b8a844;padding:14px 20px;margin:20px 0}summary{cursor:pointer;color:#e7e8d5}footer{border-top:1px solid #a4b8a844;margin-top:40px;padding-top:20px;font-size:12px}ul{padding-left:22px}code{font-size:14px;overflow-wrap:anywhere}@media(max-width:600px){main{padding:24px 20px 40px}.instructions{grid-template-columns:1fr;gap:12px}.download{display:flex;margin:8px 0}.lead{font-size:17px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style>
 </head>
 <body><main>
-  <nav><a href="./">← Play Cutaway</a><span>DIRECTOR’S CUT / PROJECT NOTES</span></nav>
-  <h1>An escape room<br>between takes.</h1>
-  <p>Cutaway is a short puzzle game. Keep one prop, change the version of the room at a golden editing mark, and find the exit. Three scenes teach a bridge transfer, a carried lamp, and a film reel that survives several cuts.</p>
-  <div class="note"><strong>This site is the browser prototype.</strong><p>The Epic AI MegaJam requires a game built and packaged in Unreal Engine, or a UEFN private version code. The Unreal C++ project is included below. It has not yet been compiled or packaged in Unreal and is not a completed qualifying entry.</p></div>
-  <h2>Unreal project</h2>
-  <p>The project builds the rooms and props procedurally, uses the same puzzle manifest, and includes scripts for preparing assets and making a package on an engine-enabled machine. Read its README before running a build. <a href="https://github.com/NSEVEjk0/cutaway">View the complete source on GitHub</a>.</p>
-  <a class="download" href="./downloads/cutaway-unreal-project.zip">Download the Unreal project</a>
-  <h2>Share the prototype</h2>
-  <p>The browser game can also be hosted from its ZIP in a subdirectory or an HTML game iframe. It needs a web server; opening its HTML directly from disk is unsupported. This download is a browser prototype.</p>
-  <a class="download" href="./downloads/cutaway-browser-prototype.zip">Download the browser prototype</a>
-  <h2>A look at the game</h2>
-  <p>This 45-second teaser shows actual browser gameplay at 1920×1080. The hackathon needs a separate recording of the packaged Unreal game.</p>
-  <video controls preload="metadata" playsinline poster="./assets/social.jpg" src="./downloads/cutaway-browser-teaser.mp4" aria-label="Cutaway browser prototype gameplay teaser"></video>
-  <p><a href="./downloads/cutaway-browser-teaser.mp4" download>Download the browser teaser</a></p>
-  <h2>Play and controls</h2>
-  <ul><li><strong>Desktop:</strong> WASD to move, mouse or arrow keys to look, E to keep a nearby prop, Space to change takes at a golden floor mark.</li><li><strong>Touch:</strong> the movement joystick, drag the room to look, and tap the keep and take buttons.</li><li><strong>Hints:</strong> “A little hint” gives the next useful step. Escape pauses. You can restart a scene from the pause screen.</li></ul>
-  <h2>Build evidence</h2>
-  <p><a href="./build.json">Browser build and puzzle fingerprints</a> · <a href="./verification.json">Verification report</a></p>
-  <p>The game records no personal data, makes no AI requests, and needs no accounts or API keys. Progress and sound preferences stay in your browser.</p>
-  <h2>Assets and audio</h2>
-  <p>Geometry, canvas textures, interface graphics, ambient music, and sound effects are authored procedurally in the project. Three.js is used under its MIT license. No paid asset packs or downloaded game templates are included.</p>
-  <p><a href="./NOTICE.md">Asset and AI provenance</a> · <a href="./licenses/THREE-LICENSE.txt">Three.js license</a></p>
-  <footer><a href="https://itch.io/jam/2026-epic-ai-megajam">Official Epic AI MegaJam page</a> · The game and engine package must be reviewed before a human submits the entry.</footer>
+ <nav><span>ST. ORISON / WARD 13</span><a href="#controls">Controls</a><a href="#downloads">Downloads</a><a href="#development">Development log &amp; credits</a></nav>
+ <p class="eyebrow">gamebuddies · SOLO · EPIC AI MEGAJAM 2026</p>
+ <h1>Cutaway: Ward 13</h1>
+ <p class="lead">Mara is alive. The hospital's emergency film is missing its ending. Find her, restore the last minute, and reach the ambulance together.</p>
+ <div class="facts"><span>First-person rescue &amp; puzzle horror</span><span>One connected hospital</span><span>Story &amp; Survival</span></div>
+ <!-- ENGINE_DOWNLOAD -->
+ <div class="quicklinks"><a href="#gameplay">Watch actual gameplay</a><a href="https://github.com/NSEVEjk0/cutaway/blob/main/docs/development-log.md">Read the development log</a><a href="./">Play the lightweight chapter</a></div>
+ <p>Open the Unreal edition in a current Chrome or Edge. Click to enter when loading finishes, then choose <strong>Story</strong> for a gentler first play or <strong>Survival</strong> for the default pursuit. No sign-in is needed.</p>
+ <p class="theme"><strong>DIRECTOR'S CUT:</strong> the edited safety film withheld a patient's escape. Restore SILENCE → RELEASE → EVACUATE, and give Mara the ending it removed.</p>
+ <!-- ENGINE_VIDEO -->
+ <h2 id="controls">Your first minute</h2>
+ <div class="instructions"><div><span>01 / FIND A WAY UP</span><strong>Take the pry bar beside your bed.</strong><p>Face objects and press E when their interaction prompt appears. Open the jammed recovery door, then climb the stairs.</p></div><div><span>02 / LISTEN BEFORE MOVING</span><strong>The Orderly hears running and tools.</strong><p>Break his sight with walls and closed doors. Crouch through low passages. If he saw you hide, find different cover.</p></div><div><span>03 / FOLLOW THE RECORDS</span><strong>Every repair opens the next step.</strong><p>J keeps your clues. H gives a contextual hint. Reading and puzzle panels pause danger; a capture lets you retry from your checkpoint.</p></div></div>
+ <h2>Play and controls</h2>
+ <ul>
+  <li><strong>Desktop:</strong> WASD moves, mouse/drag looks, E interacts, Shift runs, C/Control crouches, Space jumps, F toggles the light, X drops a tool and Q throws a carried bottle.</li>
+  <li><strong>Phone/tablet:</strong> use the left stick and drag to look with another finger. Run, jump, crouch, light and interaction have independent controls. Tap Run again to walk. Landscape gives more room.</li>
+  <li><strong>Stamina:</strong> running drains it only while you move. Walk or wait to recover to 100%; release Run after exhaustion before sprinting again.</li>
+  <li><strong>Settings:</strong> Escape pauses. Pause offers brightness, reduced motion and sound. Story eases pursuit. The lightweight chapter also offers reduced graphics and offline reopening after caching.</li>
+ </ul>
+ <details><summary>Stuck? Open the complete rescue route.</summary><p>Take the pry bar, open the recovery door, climb the stairs and use the bar on the medical-stores cabinet. Close the stores door while you work, then listen before crossing triage with the fuse. Install it at the emergency panel. Keep the load within 6 A: power sterilization, silence the alarm, and choose whether to keep the lights on. Take the bolt cutters and SILENCE record, then crouch through the low linen passage. Listen from cover before crossing toward Observation 13. Cut the chain and help Mara. Bring her through patient transfer into records, collect EVACUATE and splice SILENCE → RELEASE → EVACUATE. Return crouched through transfer. Listen from cover until the Orderly moves away, bring Mara through, then run out through the observation door and emergency discharge. Wait for her beside the ambulance.</p></details>
+ <h2 id="downloads">Game downloads</h2>
+ <div class="note"><strong>Release record</strong><p><!-- ENGINE_STATUS --></p><p><a href="./build.json">Download fingerprints</a> · <a href="./verification.json">Completed checks and tested platforms</a></p></div>
+ <a class="download" href="./downloads/cutaway-browser-prototype.zip">Download the browser chapter</a>
+ <a class="download" href="./downloads/cutaway-unreal-project.zip">Download the Unreal source</a>
+ <a class="download" href="./assets/itch-cover.jpg" download>Download cover art</a>
+ <p>The packaged Unreal ZIP is the playable entry. The source ZIP includes build instructions. Host a browser ZIP through a web server or itch.io; direct file opening is unsupported. Engine checks use Chrome on the RTX 4060. Physical Android Brave performance and actual phone ASTC rendering remain unverified; Chromium touch emulation does not establish either.</p>
+ <h2 id="development">How Ward 13 was built</h2>
+ <p><a href="https://github.com/NSEVEjk0/cutaway/blob/main/docs/development-log.md">Development log: design decisions, original assets and testing</a></p>
+ <p>A canonical hospital manifest connects physical tools, circuits, clues and the rescue. The Orderly patrols immediately, investigates recent noise and pursues what he can see. Mara follows a walkable route; reaching an open exit alone does not complete her rescue.</p>
+ <p>The development log records the original asset pipeline, the hospital redesign and fixes found through real play, including stamina, touch input, cooked materials, web saves and audio. The verification report distinguishes the browser chapter, portable rules, actual native gameplay and the Shipping package.</p>
+ <h2>Credits and privacy</h2>
+ <p>Code, hospital geometry, textures, interface and synthesized audio were created procedurally with Codex assistance. The story, hospital and puzzle route are original. Kalipso's KIDNAPPED: Survival Horror informed physical stealth and rescue design; its assets and code are not included. Unreal supplies its licensed basic meshes and built-in font. Three.js is used under MIT for this separate browser chapter.</p>
+ <p>No account or API key is needed. Gameplay makes no AI requests. Progress and settings stay on your device. <a href="./NOTICE.md">Full provenance</a> · <a href="./licenses/THREE-LICENSE.txt">Three.js license</a></p>
+ <footer>gamebuddies · Solo Unreal Engine entry · DIRECTOR'S CUT<br><a href="https://itch.io/jam/2026-epic-ai-megajam">Official Epic AI MegaJam</a> · <a href="https://github.com/NSEVEjk0/cutaway">Source repository</a></footer>
 </main></body></html>

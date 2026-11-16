@@ -1,17 +1,28 @@
 {
   "name": "cutaway",
-  "version": "0.1.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
-  "description": "A complete escape-room prototype and an Unreal project for Director's Cut.",
+  "description": "Cutaway: Ward 13, an original hospital rescue and puzzle-horror chapter for browser and Unreal.",
+  "jam": {
+    "teamName": "gamebuddies",
+    "entryType": "solo",
+    "entryArchive": "gamebuddies_CutawayWard13.zip"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node tests/rules.test.mjs",
-    "test:e2e": "node scripts/test-browser.mjs",
-    "test:live": "node scripts/test-browser.mjs --live",
+    "test": "node tests/ward13.test.mjs",
+    "test:legacy": "node tests/rules.test.mjs",
+    "test:e2e": "node scripts/test-ward13-browser.mjs",
+    "test:live": "node scripts/test-ward13-browser.mjs --live --smoke",
+    "test:e2e:legacy": "node scripts/test-browser.mjs",
     "generate:native": "node scripts/generate-native.mjs",
-    "test:native": "node scripts/verify-native.mjs",
-    "package:release": "python3 scripts/package-release.py"
+    "test:native": "node scripts/verify-ward13-native.mjs",
+    "test:native:legacy": "node scripts/verify-native.mjs",
+    "test:release-proof": "python3 tests/wasm-proof.test.py",
+    "test:hosting": "python3 tests/hosted-release.test.py",
+    "package:release": "python3 scripts/package-release.py",
+    "test:startup": "node scripts/test-startup.mjs"
   },
   "dependencies": {
     "three": "0.187.0"

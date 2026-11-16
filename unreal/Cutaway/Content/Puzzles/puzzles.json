@@ -1,74 +1,1002 @@
 {
-  "schema": "cutaway-puzzles-v1",
+  "schema": "cutaway-puzzles-v3",
   "world": {
-    "halfWidth": 4.35,
-    "halfLength": 7.35,
+    "halfWidth": 8,
+    "halfLength": 12,
     "gapHalfLength": 1.65,
-    "bridgeHalfWidth": 0.82,
-    "start": [0, 5.9],
-    "nearMark": [0, 5.35],
-    "farMark": [0, -5.15],
-    "markRadius": 3.65,
-    "exitZ": -6.25
+    "bridgeHalfWidth": 1,
+    "start": [
+      0,
+      10
+    ],
+    "nearMark": [
+      0,
+      6.6
+    ],
+    "farMark": [
+      0,
+      -8.2
+    ],
+    "markRadius": 2.7,
+    "exitZ": -10.8
   },
   "takes": [
-    {"id": "A", "name": "The workshop", "color": "#e3b56c"},
-    {"id": "B", "name": "The flood", "color": "#87c9cd"},
-    {"id": "C", "name": "After hours", "color": "#b7a1d3"}
+    {
+      "id": "A",
+      "name": "The living set",
+      "color": "#cfb579"
+    },
+    {
+      "id": "B",
+      "name": "The blackout",
+      "color": "#7fa6ae"
+    },
+    {
+      "id": "C",
+      "name": "The memory",
+      "color": "#ac8abd"
+    }
   ],
   "objects": {
-    "bridge": {"name": "Bridge", "portable": false, "position": [0, 0], "reach": 4.6},
-    "lamp": {"name": "Lamp", "portable": true, "position": [-2.65, 4.25], "reach": 2.2},
-    "reel": {"name": "Film reel", "portable": true, "position": [2.6, 4.25], "reach": 2.2}
+    "bridge": {
+      "name": "Bridge",
+      "portable": false,
+      "position": [
+        0,
+        0
+      ],
+      "reach": 3.5
+    },
+    "lamp": {
+      "name": "Emergency lantern",
+      "portable": true,
+      "position": [
+        -5.7,
+        8.2
+      ],
+      "reach": 1.65
+    },
+    "reel": {
+      "name": "Film reel",
+      "portable": true,
+      "position": [
+        6.9,
+        9
+      ],
+      "reach": 1.65
+    },
+    "mara": {
+      "name": "Mara",
+      "portable": true,
+      "position": [
+        1.9,
+        -12.05
+      ],
+      "reach": 1.8
+    }
   },
   "scenes": [
     {
-      "id": "the-crossing",
-      "name": "The missing bridge",
-      "subtitle": "The bridge is in Take A. The open exit is in Take B.",
-      "intro": "One object can survive a change of scene. Make it the bridge.",
+      "id": "projection-house",
+      "location": "cinema",
+      "name": "The Projection House",
+      "subtitle": "Restore projection power, preserve the bridge, and follow Mara into Blackout.",
+      "intro": "Your sister Mara vanished before the final shot. Tonight, her lost film starts playing again—and you are inside it. Restore the projector and door release, then preserve the bridge into Blackout. At a gold splice circle, keep one thing through a cut. Find her missing escape.",
+      "takeNames": [
+        "Before the blackout",
+        "Blackout",
+        "Lost footage"
+      ],
+      "world": {
+        "halfWidth": 8,
+        "halfLength": 12,
+        "gapHalfLength": 1.65,
+        "bridgeHalfWidth": 1,
+        "start": [
+          0,
+          10
+        ],
+        "nearMark": [
+          0,
+          6.6
+        ],
+        "farMark": [
+          0,
+          -8.2
+        ],
+        "markRadius": 2.7,
+        "exitZ": -10.8
+      },
       "takeCount": 2,
       "goalTake": 1,
       "required": null,
       "farEditingMark": false,
-      "native": {"bridge": [0]},
+      "native": {
+        "bridge": [
+          0
+        ]
+      },
+      "objectPositions": {},
+      "exitFlags": [
+        "power"
+      ],
       "hints": [
-        "Look at the bridge and keep it with E.",
-        "At the golden editing mark, cut to Take B with Space.",
-        "The bridge survived. Walk across it to the open exit."
-      ]
+        "The wiring diagram is on the left behind you. The supply has 6 units of power. Which two circuits actually get you out?",
+        "The projector needs 4 units and the door release needs 2. Turn both ON and the house lights OFF, then restore power.",
+        "Walk toward the gap and keep the bridge. Return to the gold floor circle and choose B. Your kept bridge stays even though this version has no bridge.",
+        "The exit is open in Blackout. Cross the bridge and follow the green EXIT sign. Run to escape the Cutter, or break its sight and hide."
+      ],
+      "obstacles": [
+        {
+          "id": "cinema-left-seats",
+          "x": -5,
+          "z": 4.2,
+          "w": 3,
+          "d": 1.2,
+          "minY": 0,
+          "height": 1.15,
+          "kind": "seat"
+        },
+        {
+          "id": "cinema-right-seats",
+          "x": 5,
+          "z": 4.2,
+          "w": 3,
+          "d": 1.2,
+          "minY": 0,
+          "height": 1.15,
+          "kind": "seat"
+        },
+        {
+          "id": "cinema-left-flat",
+          "x": -3.4,
+          "z": -4.2,
+          "w": 0.35,
+          "d": 5,
+          "minY": 0,
+          "height": 2.65,
+          "kind": "wall"
+        },
+        {
+          "id": "cinema-right-flat",
+          "x": 3.4,
+          "z": -5.5,
+          "w": 0.35,
+          "d": 4,
+          "minY": 0,
+          "height": 2.65,
+          "kind": "wall"
+        },
+        {
+          "id": "cinema-rear-trunk",
+          "x": 2.5,
+          "z": 10.6,
+          "w": 1.4,
+          "d": 1.1,
+          "minY": 0,
+          "height": 0.58,
+          "kind": "crate"
+        }
+      ],
+      "stations": [
+        {
+          "id": "projection-poster",
+          "kind": "note",
+          "label": "Read the wiring diagram",
+          "position": [
+            -5.3,
+            8.4
+          ],
+          "y": 1.6,
+          "minPlayerY": 0,
+          "reach": 1.5,
+          "takes": [
+            0
+          ],
+          "text": "STUDIO BACKUP — 6 UNITS\nHouse lights: 3. Projector: 4. Door release: 2.\nThe projector plays the next scene; the door release opens its exit. Both need power. House lights will not open anything.\nMARA: “Dark auditorium. Bright exit. Same as rehearsals.”",
+          "art": "power"
+        },
+        {
+          "id": "projection-breaker",
+          "kind": "code",
+          "label": "Use the exit power panel",
+          "position": [
+            5.3,
+            8.4
+          ],
+          "y": 1.4,
+          "reach": 1.6,
+          "takes": [
+            0
+          ],
+          "solution": [
+            0,
+            1,
+            1
+          ],
+          "grants": [
+            "power"
+          ],
+          "text": "Power the projector and door release without overloading the 6-unit supply. Tap each circuit to switch it on or off.",
+          "choices": [
+            {
+              "value": 0,
+              "label": "OFF"
+            },
+            {
+              "value": 1,
+              "label": "ON"
+            }
+          ],
+          "ui": "power",
+          "slotLabels": [
+            "House lights",
+            "Projector",
+            "Door release"
+          ],
+          "loads": [
+            3,
+            4,
+            2
+          ],
+          "capacity": 6,
+          "successText": "Power restored. The Blackout exit is unlocked. Keep the bridge before switching rooms.",
+          "wrongText": "The projector and door release both need power. Turn off the house lights to stay within the 6-unit supply.",
+          "initial": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "cinema-safety",
+          "kind": "note",
+          "label": "Read Mara’s continuity note",
+          "position": [
+            0,
+            10.8
+          ],
+          "y": 1.6,
+          "minPlayerY": 0,
+          "reach": 1.5,
+          "takes": [
+            0,
+            1
+          ],
+          "text": "MARA’S CONTINUITY NOTE\nA has the bridge. B has an open exit and no bridge. Keep the bridge before cutting to B at a gold circle.\nHe hears edits, running and jumps. Break his sight before hiding.\nPROP OFFICE: “Not load-bearing in B.”\nMARA: “Then keep A’s one.”"
+        },
+        {
+          "id": "cinema-edit-note",
+          "kind": "note",
+          "label": "Read the damaged edit list",
+          "position": [
+            -2.6,
+            -9.4
+          ],
+          "y": 1.5,
+          "reach": 1.5,
+          "takes": [
+            1
+          ],
+          "text": "REEL 03 — ESCAPE ROUTE\nCut approved: before the actress crosses the doorway.\nThe signature has been scratched out.\nMARA: “You promised you would keep the ending.”",
+          "art": "projector"
+        }
+      ],
+      "hidingSpots": [
+        {
+          "id": "cinema-rear-hide",
+          "label": "Hide in the costume wardrobe",
+          "position": [
+            -6.4,
+            10.2
+          ],
+          "reach": 1.6
+        },
+        {
+          "id": "cinema-far-hide",
+          "label": "Hide in the stage wardrobe",
+          "position": [
+            -6.5,
+            -9.4
+          ],
+          "reach": 1.6
+        }
+      ],
+      "hunter": {
+        "spawn": [
+          5.8,
+          -9
+        ],
+        "route": [
+          [
+            5.8,
+            -9
+          ],
+          [
+            5.8,
+            -3
+          ],
+          [
+            0,
+            -3
+          ],
+          [
+            -5.8,
+            -3
+          ],
+          [
+            -5.8,
+            -9
+          ]
+        ],
+        "wakeFlag": "power",
+        "graceTime": 24,
+        "patrolSpeed": 1.12,
+        "chaseSpeed": 3.05,
+        "visionRange": 8,
+        "hearingRange": 8
+      }
     },
     {
-      "id": "keep-the-light",
-      "name": "Keep the light",
-      "subtitle": "The exit opens after hours. Its sensor needs light.",
-      "intro": "A second editing mark waits across the gap. Decide what to bring.",
+      "id": "sunken-ward",
+      "location": "ward",
+      "name": "The Sunken Ward",
+      "subtitle": "Stop the flood, recover Mara’s lantern, and carry its battery to the night exit.",
+      "intro": "The film follows Mara into the ward. An effects pipe flooded the emergency lantern cabinet. Its battery can feed the night exit—and the tower’s film lightbox. Find the plumbing diagram through the low service passage. Drain the cabinet safely, keep the lantern, cross in A, then cut to C.",
+      "takeNames": [
+        "Emergency power",
+        "The flood",
+        "Night ward"
+      ],
+      "world": {
+        "halfWidth": 9.5,
+        "halfLength": 14,
+        "gapHalfLength": 1.8,
+        "bridgeHalfWidth": 1,
+        "start": [
+          0,
+          12
+        ],
+        "nearMark": [
+          0,
+          7.8
+        ],
+        "farMark": [
+          0,
+          -10.5
+        ],
+        "markRadius": 3,
+        "exitZ": -12.6
+      },
       "takeCount": 3,
       "goalTake": 2,
       "required": "lamp",
       "farEditingMark": true,
-      "native": {"bridge": [0], "lamp": [0]},
+      "native": {
+        "bridge": [
+          0
+        ],
+        "lamp": [
+          0
+        ]
+      },
+      "objectPositions": {
+        "lamp": [
+          -5.7,
+          8.2
+        ]
+      },
+      "objectUnlocks": {
+        "lamp": [
+          "drained"
+        ]
+      },
+      "exitFlags": [
+        "drained"
+      ],
       "hints": [
-        "The lamp will travel with you if you keep it.",
-        "Take A already has a bridge. Carry the lamp across it before changing takes.",
-        "At the far editing mark, choose Take C. Bring the lamp to the exit sensor."
-      ]
+        "Crouch to enter the low passage on the right. Its plumbing instructions explain how to drain the lamp cabinet safely.",
+        "At the left drain controls: first stop incoming water, then drain the cabinet, then open its latch. Opening the latch while flooded will fail.",
+        "Keep the released lamp on the left. Cross the bridge while still in A. You need the lamp, so do not replace it by keeping the bridge.",
+        "Across the gap, choose C at the gold circle. Keep the lantern and approach the exit’s battery connector. Bring it with you to the tower."
+      ],
+      "obstacles": [
+        {
+          "id": "duct-left-wall",
+          "x": 4.6,
+          "z": 8,
+          "w": 0.25,
+          "d": 6,
+          "minY": 0,
+          "height": 2.8,
+          "kind": "wall"
+        },
+        {
+          "id": "duct-right-wall",
+          "x": 8.6,
+          "z": 8,
+          "w": 0.25,
+          "d": 6,
+          "minY": 0,
+          "height": 2.8,
+          "kind": "wall"
+        },
+        {
+          "id": "duct-back-wall",
+          "x": 6.6,
+          "z": 5.2,
+          "w": 4,
+          "d": 0.3,
+          "minY": 0,
+          "height": 2.8,
+          "kind": "wall"
+        },
+        {
+          "id": "duct-entry-ceiling",
+          "x": 6.6,
+          "z": 10.4,
+          "w": 4,
+          "d": 1.3,
+          "minY": 1.06,
+          "height": 2.65,
+          "kind": "duct"
+        },
+        {
+          "id": "ward-near-partition",
+          "x": -3.2,
+          "z": 7,
+          "w": 0.35,
+          "d": 5,
+          "minY": 0,
+          "height": 2.6,
+          "kind": "wall"
+        },
+        {
+          "id": "ward-left-bed",
+          "x": -6.3,
+          "z": 5.7,
+          "w": 3,
+          "d": 1.5,
+          "minY": 0,
+          "height": 0.72,
+          "kind": "bed"
+        },
+        {
+          "id": "ward-jump-cart",
+          "x": 0,
+          "z": 4,
+          "w": 2.8,
+          "d": 0.5,
+          "minY": 0,
+          "height": 0.5,
+          "kind": "cart"
+        },
+        {
+          "id": "ward-far-left-wall",
+          "x": -4.2,
+          "z": -6,
+          "w": 0.35,
+          "d": 7,
+          "minY": 0,
+          "height": 2.6,
+          "kind": "wall"
+        },
+        {
+          "id": "ward-far-right-wall",
+          "x": 4.2,
+          "z": -6,
+          "w": 0.35,
+          "d": 7,
+          "minY": 0,
+          "height": 2.6,
+          "kind": "wall"
+        },
+        {
+          "id": "ward-far-bed",
+          "x": 6.6,
+          "z": -6,
+          "w": 2.2,
+          "d": 1.2,
+          "minY": 0,
+          "height": 0.72,
+          "kind": "bed"
+        }
+      ],
+      "stations": [
+        {
+          "id": "valve-note",
+          "kind": "note",
+          "label": "Read the cabinet plumbing instructions",
+          "position": [
+            6.6,
+            7.2
+          ],
+          "y": 1.6,
+          "minPlayerY": 0,
+          "reach": 1.5,
+          "takes": [
+            0,
+            1
+          ],
+          "text": "CABINET PLUMBING\nAn open inlet refills this cabinet as fast as the drain empties it. The latch jams while submerged.\nThree controls: inlet, drain, latch.\nMARA: “Keep the water out. Get the water out. Then get the light out.”",
+          "art": "water"
+        },
+        {
+          "id": "drain-controls",
+          "kind": "sequence",
+          "label": "Release the emergency lantern",
+          "position": [
+            -6.3,
+            11
+          ],
+          "y": 1.35,
+          "reach": 1.6,
+          "takes": [
+            0,
+            1
+          ],
+          "solution": [
+            3,
+            1,
+            2
+          ],
+          "choices": [
+            {
+              "value": 1,
+              "label": "Drain cabinet",
+              "detail": "Open the drain outlet",
+              "art": "drain"
+            },
+            {
+              "value": 2,
+              "label": "Open latch",
+              "detail": "Release the lamp",
+              "art": "lock"
+            },
+            {
+              "value": 3,
+              "label": "Stop incoming water",
+              "detail": "Close the inlet valve",
+              "art": "valve"
+            }
+          ],
+          "grants": [
+            "drained"
+          ],
+          "text": "The cabinet is full and water is still flowing in. Choose the three actions in a safe order. The diagram shows the result of each action.",
+          "ui": "valves",
+          "slotLabels": [
+            "First action",
+            "Second action",
+            "Last action"
+          ],
+          "successText": "The cabinet is dry and unlocked. Keep the emergency lantern in A. Its battery powers the night exit and the tower lightbox.",
+          "wrongText": "The cabinet is still unsafe. Stop incoming water before draining; open the latch only after the cabinet is empty."
+        },
+        {
+          "id": "ward-sensor",
+          "kind": "note",
+          "label": "Read the battery connector label",
+          "position": [
+            1.8,
+            -11.5
+          ],
+          "y": 1.6,
+          "minPlayerY": 0,
+          "reach": 1.5,
+          "takes": [
+            0,
+            1,
+            2
+          ],
+          "text": "NIGHT EXIT → TOWER\nThe door release in C has a lantern-battery connector. A pocket flashlight cannot feed it.\nKeep the emergency lantern, cross A’s bridge, then cut to C from the far circle.\nThe tower inspection lightbox uses the same connector."
+        },
+        {
+          "id": "ward-edit-note",
+          "kind": "note",
+          "label": "Read your signed edit approval",
+          "position": [
+            2.8,
+            -10.8
+          ],
+          "y": 1.5,
+          "reach": 1.5,
+          "takes": [
+            0,
+            1,
+            2
+          ],
+          "text": "FINAL EDIT APPROVAL\nRemove the seconds after the door unlocks. End before Mara gets through.\nApproved by: YOU — picture editor.\nMara was not missing from the footage. You cut away her escape.",
+          "art": "projector"
+        }
+      ],
+      "hidingSpots": [
+        {
+          "id": "ward-near-hide",
+          "label": "Hide in the linen cabinet",
+          "position": [
+            7.2,
+            12.2
+          ],
+          "reach": 1.6
+        },
+        {
+          "id": "ward-far-hide",
+          "label": "Hide in the treatment cabinet",
+          "position": [
+            7.2,
+            -11
+          ],
+          "reach": 1.6
+        }
+      ],
+      "hunter": {
+        "spawn": [
+          -7,
+          -11
+        ],
+        "route": [
+          [
+            -7,
+            -11
+          ],
+          [
+            -7,
+            -3
+          ],
+          [
+            0,
+            -3
+          ],
+          [
+            7,
+            -3
+          ],
+          [
+            7,
+            -11
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "graceTime": 34,
+        "patrolSpeed": 1.35,
+        "chaseSpeed": 3.3,
+        "visionRange": 8.5,
+        "hearingRange": 9.5
+      }
     },
     {
-      "id": "the-final-cut",
-      "name": "The final cut",
-      "subtitle": "Find the reel in the flood. Finish the film after hours.",
-      "intro": "Keep one thing at a time. Use each take for what it gives you.",
+      "id": "dead-air",
+      "location": "tower",
+      "name": "Dead Air",
+      "subtitle": "Restore Mara’s escape, leave the reel in the projector, and keep her through the last cut.",
+      "intro": "Your signature is on the edit that removed Mara’s escape. Restore it. Your lantern powers the inspection lightbox on A’s left platform. Find one fragment in each take and keep B’s master reel. Assemble them across the gap in C. Then keep Mara through the last cut home.",
+      "takeNames": [
+        "Before the blackout",
+        "Blackout tape",
+        "The ending"
+      ],
+      "world": {
+        "halfWidth": 10.5,
+        "halfLength": 16,
+        "gapHalfLength": 2.2,
+        "bridgeHalfWidth": 1,
+        "start": [
+          0,
+          14
+        ],
+        "nearMark": [
+          0,
+          11.6
+        ],
+        "farMark": [
+          0,
+          -12.2
+        ],
+        "markRadius": 3.2,
+        "exitZ": -14.6
+      },
       "takeCount": 3,
-      "goalTake": 2,
-      "required": "reel",
+      "goalTake": 0,
+      "required": "mara",
       "farEditingMark": true,
-      "native": {"bridge": [0], "lamp": [0], "reel": [1]},
+      "native": {
+        "bridge": [
+          0
+        ],
+        "lamp": [
+        1
+        ],
+        "reel": [
+          1
+        ],
+        "mara": [
+          2
+        ]
+      },
+      "objectPositions": {
+        "lamp": [
+          -7.5,
+          13.2
+        ],
+        "reel": [
+          6.9,
+          9
+        ],
+        "mara": [
+          1.9,
+          -12.05
+        ]
+      },
+      "exitFlags": [
+        "aligned",
+        "reelLoaded"
+      ],
       "hints": [
-        "The film reel is on this side of the gap in Take B.",
-        "Keep the reel, then return to Take A. Its bridge does not need your keep slot.",
-        "Carry the reel across the bridge. At the far mark, cut to Take C and reach the projector."
-      ]
+        "Your lantern powers A’s inspection lightbox. Jump onto the left platform to examine the first fragment. If you lost the lantern, collect B’s backup first.",
+        "Choose B at the near gold circle. Read the door fragment on the right, then keep the master reel farther along that side. Your journal keeps the lightbox clue.",
+        "Keep the reel, return to A, cross its bridge, and choose C at the far gold circle. The remaining fragment is on the far left.",
+        "At the editing desk in C, put the shots in order: take the key, unlock the door, step outside. Load the reel. The missing seconds bring Mara back.",
+        "The projector now keeps the reel. Keep Mara beside it, choose A at the far gold circle, then walk through the exit together."
+      ],
+      "obstacles": [
+        {
+          "id": "tower-clue-platform",
+          "x": -6.8,
+          "z": 9.4,
+          "w": 2.8,
+          "d": 2.8,
+          "minY": 0,
+          "height": 0.7,
+          "kind": "platform"
+        },
+        {
+          "id": "tower-near-right-screen",
+          "x": 4.7,
+          "z": 7,
+          "w": 0.4,
+          "d": 6,
+          "minY": 0,
+          "height": 2.4,
+          "kind": "wall"
+        },
+        {
+          "id": "tower-near-left-screen",
+          "x": -4.7,
+          "z": 6,
+          "w": 0.4,
+          "d": 4,
+          "minY": 0,
+          "height": 2.8,
+          "kind": "wall"
+        },
+        {
+          "id": "tower-jump-crate",
+          "x": 0,
+          "z": 4.8,
+          "w": 3.2,
+          "d": 0.65,
+          "minY": 0,
+          "height": 0.5,
+          "kind": "crate"
+        },
+        {
+          "id": "tower-far-left-screen",
+          "x": -4.7,
+          "z": -7.5,
+          "w": 0.35,
+          "d": 7.5,
+          "minY": 0,
+          "height": 2.6,
+          "kind": "wall"
+        },
+        {
+          "id": "tower-far-right-screen",
+          "x": 4.7,
+          "z": -7.5,
+          "w": 0.35,
+          "d": 7.5,
+          "minY": 0,
+          "height": 2.6,
+          "kind": "wall"
+        },
+        {
+          "id": "tower-far-rack",
+          "x": 7.4,
+          "z": -8.5,
+          "w": 1.5,
+          "d": 1.1,
+          "minY": 0,
+          "height": 2,
+          "kind": "rack"
+        }
+      ],
+      "stations": [
+        {
+          "id": "carrier-note",
+          "kind": "note",
+          "label": "Inspect the key film fragment",
+          "position": [
+            -6.8,
+            9.4
+          ],
+          "y": 1.8,
+          "minPlayerY": 0.55,
+          "reach": 1.5,
+          "takes": [
+            0
+          ],
+          "text": "INSPECTION LIGHTBOX\nYour lantern’s battery backlights this underexposed negative.\nMara’s hands are empty; the key is still on its hook. The door is locked.\nThe other fragments are in B and C. Once you understand the frame, the journal keeps it.",
+          "art": "key",
+          "requiredProp": "lamp",
+          "propHint": "Power this inspection lightbox with the ward’s lantern. A backup lantern is in B if you need one."
+        },
+        {
+          "id": "interval-note",
+          "kind": "note",
+          "label": "Collect the door film fragment",
+          "position": [
+            6.9,
+            13
+          ],
+          "y": 1.6,
+          "minPlayerY": 0,
+          "reach": 1.5,
+          "takes": [
+            1
+          ],
+          "text": "FILM FRAGMENT — THE DOOR\nMara holds the key and turns it in the locked door. Her lantern is visible in the shot.\nShe must have taken the key first. She has not escaped yet.\nThe master reel is farther along this side.",
+          "art": "lock"
+        },
+        {
+          "id": "echo-note",
+          "kind": "note",
+          "label": "Collect the escape film fragment",
+          "position": [
+            -6.9,
+            -11.8
+          ],
+          "y": 1.6,
+          "minPlayerY": 0,
+          "reach": 1.5,
+          "takes": [
+            2
+          ],
+          "text": "FILM FRAGMENT — THE MISSING SECONDS\nThe door is open. Mara is halfway through it. Someone cut the film before she reached the other side.\nThis shot follows the unlocking. Restore all three fragments at the desk. Leave the master reel in its projector.",
+          "art": "exit"
+        },
+        {
+          "id": "transmitter",
+          "kind": "sequence",
+          "label": "Restore Mara’s escape film",
+          "position": [
+            0,
+            -12.2
+          ],
+          "y": 1.45,
+          "reach": 1.65,
+          "takes": [
+            2
+          ],
+          "solution": [
+            2,
+            1,
+            3
+          ],
+          "grants": [
+            "aligned",
+            "reelLoaded"
+          ],
+          "text": "Put Mara’s three shots in a causal order. Load and play the restored master reel. The projector keeps the reel so you can keep Mara through the final cut.",
+          "ui": "film",
+          "choices": [
+            {
+              "value": 1,
+              "label": "Unlock the door",
+              "art": "lock",
+              "note": "interval-note"
+            },
+            {
+              "value": 2,
+              "label": "Pick up the key",
+              "art": "key",
+              "note": "carrier-note"
+            },
+            {
+              "value": 3,
+              "label": "Step outside",
+              "art": "exit",
+              "note": "echo-note"
+            }
+          ],
+          "requiredNotes": [
+            "carrier-note",
+            "interval-note",
+            "echo-note"
+          ],
+          "requiredProp": "reel",
+          "slotLabels": [
+            "Beginning",
+            "Middle",
+            "Ending"
+          ],
+          "successText": "The reel is loaded. Mara is back beside the projector in C. Keep her, choose A at this gold circle, and reach the exit together.",
+          "wrongText": "Mara needs the key before she can unlock the door. The door must open before she can step through it. Compare the fragments in your journal.",
+          "consumesProp": "reel"
+        }
+      ],
+      "hidingSpots": [
+        {
+          "id": "tower-near-hide",
+          "label": "Hide in the cable locker",
+          "position": [
+            -8,
+            13.4
+          ],
+          "reach": 1.6
+        },
+        {
+          "id": "tower-far-hide",
+          "label": "Hide in the relay cabinet",
+          "position": [
+            -8,
+            -14.2
+          ],
+          "reach": 1.6
+        }
+      ],
+      "hunter": {
+        "spawn": [
+          7.8,
+          -13.5
+        ],
+        "route": [
+          [
+            7.8,
+            -13.5
+          ],
+          [
+            7.8,
+            -5.5
+          ],
+          [
+            0,
+            -4.5
+          ],
+          [
+            -7.8,
+            -5.5
+          ],
+          [
+            -7.8,
+            -13.5
+          ],
+          [
+            0,
+            5
+          ]
+        ],
+        "graceTime": 20,
+        "patrolSpeed": 1.65,
+        "chaseSpeed": 3.7,
+        "visionRange": 10,
+        "hearingRange": 11
+      },
+      "initialKept": "lamp",
+      "objectUnlocks": {
+        "mara": [
+          "aligned",
+          "reelLoaded"
+        ]
+      },
+      "objectRemovals": {
+        "reel": [
+          "reelLoaded"
+        ]
+      }
     }
   ]
 }

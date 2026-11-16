@@ -2,11 +2,17 @@
   "FileVersion": 3,
   "EngineAssociation": "5.9",
   "Category": "Games",
-  "Description": "Cutaway: keep one prop, change takes, and finish three escape-room puzzles.",
+  "Description": "Cutaway: Ward 13. Rescue Mara, restore the missing minute of the hospital emergency film, and escape together from the Orderly.",
   "Modules": [{"Name":"Cutaway","Type":"Runtime","LoadingPhase":"Default"}],
   "Plugins": [
     {"Name":"PythonScriptPlugin","Enabled":true,"TargetAllowList":["Editor"]},
     {"Name":"EditorScriptingUtilities","Enabled":true,"TargetAllowList":["Editor"]},
-    {"Name":"EnhancedInput","Enabled":false}
+    {"Name":"EnhancedInput","Enabled":false},
+    {"Name":"AndroidFileServer","Enabled":false},
+    {"Name":"AIAssistant","Enabled":false},
+    {"Name":"AllToolsets","Enabled":false},
+    {"Name":"ToolsetRegistry","Enabled":false},
+    {"Name":"OnlineSubsystemUtils","Enabled":true,"PlatformDenyList":["Wasm"]},
+    {"Name":"OnlineSubsystemNull","Enabled":false}
   ]
 }

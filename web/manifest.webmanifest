@@ -1,0 +1,29 @@
+{
+  "id": "./",
+  "name": "Cutaway: Ward 13",
+  "short_name": "Ward 13",
+  "description": "Rescue Mara and restore the missing minute at St. Orison.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111615",
+  "theme_color": "#111615",
+  "categories": [
+    "games",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

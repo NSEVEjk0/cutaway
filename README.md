@@ -76,4 +76,3 @@ procedural asset pipeline and issues found through actual playtesting.
 
 The Epic AI MegaJam theme is **DIRECTOR'S CUT**. Ward 13 restores the emergency ending that was removed from a hospital rehearsal film. The recorded deadline is **2026-11-16 01:59 UTC**. An accepted packaged Unreal game and a 30–60 second gameplay video at 1920×1080 or higher are required. Standalone Linux and Pixel Streaming are not the special Shipping web target.
 
-See [the handoff](docs/hackathon-handoff.md) and [official event page](https://itch.io/jam/2026-epic-ai-megajam). The entrant reviews eligibility and submits personally. No entry is submitted automatically and no prize is guaranteed.
